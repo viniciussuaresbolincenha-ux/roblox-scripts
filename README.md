@@ -1,179 +1,139 @@
-[<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SHOO-PE | Compre e venda online</title>
+<title>Maza Ink</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--or:#ee4d2d;--or2:#f53d2d;--bg:#f5f5f5;--card:#fff;--tx:#222;--mut:#757575;--line:#e8e8e8;--sk:#ececec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141414;--card:#1f1f1f;--tx:#f0f0f0;--mut:#a0a0a0;--line:#333;--sk:#2c2c2c}}
-:root[data-theme="dark"]{--bg:#141414;--card:#1f1f1f;--tx:#f0f0f0;--mut:#a0a0a0;--line:#333;--sk:#2c2c2c}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{background:var(--bg);color:var(--tx);font-family:Roboto,"Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:1.4}
-a{color:inherit;text-decoration:none}
-a:hover{opacity:.85}
-:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.wrap{max-width:1200px;margin:0 auto;padding:0 12px}
-header{background:linear-gradient(-180deg,#f53d2d,#f63)}
-.top{display:flex;justify-content:space-between;color:#fff;font-size:13px;padding:6px 0;gap:12px;flex-wrap:wrap}
-.top div{display:flex;gap:14px;flex-wrap:wrap}
-.main{display:flex;align-items:center;gap:24px;padding:14px 0 10px}
-.logo{display:flex;align-items:center;gap:8px;color:#fff;font-size:28px;font-weight:800;letter-spacing:-.5px;white-space:nowrap}
-.logo i{background:#fff;color:var(--or);width:36px;height:38px;border-radius:5px;display:grid;place-items:center;font-style:normal;font-size:22px}
-.sbox{flex:1;min-width:0}
-.search{display:flex;background:#fff;border-radius:3px;padding:3px;box-shadow:0 1px 2px rgba(0,0,0,.15)}
-.search input{flex:1;min-width:0;border:0;padding:10px 12px;font-size:14px;background:transparent;color:#222;outline:0}
-.search button{background:var(--or);color:#fff;border:0;width:62px;border-radius:2px;font-size:16px;cursor:pointer}
-.trend{display:flex;gap:14px;margin-top:6px;color:#fff;font-size:12px;overflow:hidden;white-space:nowrap}
-.cart{color:#fff;font-size:26px;padding:0 10px;position:relative}
-.cart b{position:absolute;top:-8px;right:0;background:#fff;color:var(--or);font-size:12px;border-radius:10px;padding:0 7px;border:1px solid var(--or)}
-.hero{display:grid;grid-template-columns:2fr 1fr;gap:6px;margin-top:20px}
-.car{position:relative;overflow:hidden;border-radius:3px;aspect-ratio:2/1;background:var(--sk)}
-.slides{display:flex;height:100%;transition:transform .5s}
-.slide{min-width:100%;display:flex;flex-direction:column;justify-content:center;padding:0 9%;color:#fff}
-.slide h2{font-size:clamp(22px,4vw,44px);line-height:1.05}
-.slide p{margin-top:8px;font-size:clamp(12px,1.5vw,18px);opacity:.95}
-.s1{background:linear-gradient(120deg,#ee4d2d,#ff9a3c)}.s2{background:linear-gradient(120deg,#0f9d8a,#6fd3a8)}.s3{background:linear-gradient(120deg,#5b3df5,#a96bff)}
-.dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:7px}
-.dots button{width:9px;height:9px;border-radius:50%;border:0;background:rgba(255,255,255,.55);cursor:pointer}
-.dots button.on{background:#fff}
-.arr{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.3);color:#fff;border:0;width:34px;height:52px;font-size:20px;cursor:pointer}
-.arr.l{left:0}.arr.r{right:0}
-.side{display:grid;grid-template-rows:1fr 1fr;gap:6px}
-.side div{border-radius:3px;display:flex;align-items:center;padding:0 10%;color:#fff;font-weight:700;font-size:clamp(14px,1.8vw,22px)}
-.side div:first-child{background:linear-gradient(120deg,#ffb100,#ff7a00)}.side div:last-child{background:linear-gradient(120deg,#e8336d,#ff7a9a)}
-.short{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;background:var(--card);margin-top:14px;padding:16px 8px;border-radius:3px}
-.short a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;font-size:12px}
-.ic{width:46px;height:46px;border-radius:12px;background:var(--sk);display:grid;place-items:center;font-size:22px}
-.box{background:var(--card);margin-top:14px;border-radius:3px}
-.bh{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
-.bh h3{color:var(--mut);font-size:16px;font-weight:500;text-transform:uppercase}
-.bh a{color:var(--or);font-size:13px}
-.cats{display:grid;grid-template-columns:repeat(10,1fr)}
-.cat{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 4px;text-align:center;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:116px}
-.cat:hover{box-shadow:0 0 6px rgba(0,0,0,.2);position:relative}
-.cat .ic{width:60px;height:60px;border-radius:50%}
-.fl{color:var(--or)!important;font-weight:700!important;font-size:18px!important;display:flex;align-items:center;gap:12px}
-.tm{display:flex;gap:4px}
-.tm span{background:#222;color:#fff;font-weight:700;padding:2px 5px;border-radius:2px;font-size:14px;min-width:26px;text-align:center}
-.rail{display:grid;grid-template-columns:repeat(6,1fr);gap:0;padding:12px}
-.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:12px}
-.ph{background:var(--card);border:1px solid var(--line);border-radius:2px;overflow:hidden}
-.ph .im{aspect-ratio:1;background:var(--sk)}
-.ph .ln{height:10px;background:var(--sk);margin:10px;border-radius:2px}
-.ph .ln.s{width:50%}
-.tabs{display:flex;position:sticky;top:0;background:var(--card);z-index:5;box-shadow:0 2px 4px rgba(0,0,0,.08);border-radius:3px}
-.tabs button{flex:1;padding:16px;border:0;background:transparent;color:var(--tx);font-size:16px;text-transform:uppercase;cursor:pointer;border-bottom:3px solid transparent}
-.tabs button.on{color:var(--or);border-color:var(--or)}
-.more{display:block;margin:6px auto 18px;border:1px solid var(--line);background:var(--card);color:var(--tx);padding:10px 90px;cursor:pointer;font-size:14px}
-.empty{text-align:center;color:var(--mut);padding:6px 0 14px}
-footer{background:var(--card);margin-top:30px;border-top:4px solid var(--or)}
-.fc{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;padding:36px 12px;font-size:12px;color:var(--mut)}
-.fc h4{color:var(--tx);font-size:12px;text-transform:uppercase;margin-bottom:14px}
-.fc li{list-style:none;margin-bottom:9px}
-.pay{display:flex;gap:6px;flex-wrap:wrap}
-.pay span{background:var(--sk);border-radius:3px;padding:6px 10px;font-weight:700;color:var(--tx)}
-.copy{border-top:1px solid var(--line);text-align:center;color:var(--mut);font-size:12px;padding:20px 12px 28px}
-.chat{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--or);color:#fff;border-radius:4px;padding:10px 16px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:9}
-@media(max-width:900px){.cats{grid-template-columns:repeat(5,1fr)}.rail,.grid{grid-template-columns:repeat(3,1fr)}.short{grid-template-columns:repeat(3,1fr);row-gap:16px}.fc{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.side{display:none}}
-@media(max-width:560px){.main{flex-wrap:wrap;gap:10px}.sbox{order:3;flex-basis:100%}.logo{font-size:22px}.cats{grid-template-columns:repeat(4,1fr)}.rail,.grid{grid-template-columns:repeat(2,1fr)}.tabs button{font-size:12px;padding:12px 4px}.top{font-size:12px}}
-@media(prefers-reduced-motion:reduce){.slides{transition:none}}
+:root{--bg:#191513;--s1:#221d1a;--s2:#2c2622;--line:#3b332d;--tx:#f2ede4;--mut:#a89f92;--ac:#c8a96a;--acink:#1a1208;--hb:rgba(25,21,19,.92);
+--script:"Dancing Script","Brush Script MT",cursive;--cond:"Barlow Condensed","Arial Narrow",sans-serif;
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));height:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+body.locked{overflow:hidden;height:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hb);z-index:30}
+h1,h2,h3{margin:0;line-height:1.1}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+/* Intro */
+#intro{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:32px;text-align:center;
+background:radial-gradient(ellipse at 50% 45%,#2b1a0f 0%,#1a0f09 48%,#0b0604 100%);transition:transform 1.2s cubic-bezier(.77,0,.18,1),opacity 1.2s ease}
+#intro.open{transform:translateY(-100%);opacity:0;pointer-events:none}
+#intro::before{content:"";position:absolute;inset:18px;border:1px solid rgba(200,169,106,.3);pointer-events:none}
+.big{font:700 clamp(72px,19vw,150px)/1.15 var(--script);margin:0;padding:.05em .15em;background:linear-gradient(180deg,#e6d29c,#b8975a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:rise 1.4s ease both}
+.rule{width:min(240px,50vw);height:1px;background:linear-gradient(90deg,transparent,var(--ac),transparent)}
+#enter{font:500 14px "IBM Plex Sans",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--ac);background:none;border:1px solid var(--ac);padding:14px 34px;cursor:pointer;transition:background .3s,color .3s}
+#enter:hover,#enter:focus-visible{background:var(--ac);color:var(--acink);outline:none}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* Site */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--hb);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 30px var(--script);color:var(--ac)}
+.mark{width:32px;height:22px;border:2px solid var(--ac);border-radius:5px;display:grid;place-items:center;font:700 11px "IBM Plex Sans",sans-serif;color:var(--ac)}
+nav{display:flex;gap:4px}
+nav a{text-decoration:none;color:var(--mut);padding:8px 12px;border-radius:8px;font-size:15px;font-weight:500}
+nav a:hover{color:var(--tx);background:var(--s1)}
+.hero{padding:88px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center}
+.hero h1{font:700 clamp(52px,8vw,96px)/1.1 var(--script);color:var(--ac)}
+.hero p{color:var(--mut);max-width:520px;font-size:18px;margin:20px 0 32px}
+.btn{display:inline-block;text-decoration:none;font:600 15px "IBM Plex Sans",sans-serif;padding:12px 22px;border-radius:10px;border:1px solid var(--line);color:var(--tx)}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:var(--acink)}
+.btn:hover{border-color:var(--ac)}
+.plate{justify-self:center;width:min(100%,320px);background:#f4efe6;color:#1c1512;border:5px solid #1c1512;outline:3px solid var(--ac);border-radius:16px;padding:14px 18px 18px;text-align:center;transform:rotate(-4deg);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.plate small{display:block;font:600 13px "IBM Plex Sans",sans-serif;letter-spacing:.2em;color:#6a5f52}
+.plate b{display:block;font:700 64px/1.2 var(--script)}
+.road{height:4px;margin-top:56px;background:repeating-linear-gradient(90deg,var(--ac) 0 36px,transparent 36px 64px);transform-origin:left;animation:draw 1.4s ease-out both}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+section{padding:72px 0}
+.head{margin-bottom:32px}
+.head h2{font:700 clamp(34px,4.6vw,50px)/1.1 var(--cond);letter-spacing:.01em}
+.head p{color:var(--mut);margin:10px 0 0;max-width:560px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s}
+.card:hover{border-color:var(--ac)}
+.cover{aspect-ratio:4/3;background:var(--s2);display:grid;place-items:center;color:var(--ac);border-bottom:1px solid var(--line);font:700 64px var(--script)}
+.card .b{padding:14px 16px 16px}
+.card h3{font:700 22px var(--cond);letter-spacing:.02em}
+.card span{font-size:14px;color:var(--mut)}
+.about{background:var(--s1);border-block:1px solid var(--line)}
+.about p{color:var(--mut);max-width:620px;font-size:18px;margin:0}
+footer{padding:36px 0 48px;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer p{margin:0}
+@media (max-width:820px){.hero .wrap{grid-template-columns:1fr;gap:36px}.plate{display:none}.hero{padding-top:56px}section{padding:56px 0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}html{scroll-behavior:auto}}
 </style>
 </head>
-<body>
+<body class="locked">
+
+<section id="intro" aria-label="Introdução" style="padding:32px">
+  <h1 class="big">Maza Ink</h1>
+  <div class="rule"></div>
+  <button id="enter" type="button">Entrar</button>
+</section>
+
 <header>
- <div class="wrap">
-  <div class="top">
-   <div><a href="#">Canal do Vendedor</a><a href="#">Seja um vendedor SHOO-PE</a><a href="#">Baixe o app</a><a href="#">Siga-nos</a></div>
-   <div><a href="#">🔔 Notificações</a><a href="#">❓ Ajuda</a><a href="#">🌐 Português</a><a href="#"><b>Cadastrar</b></a><a href="#"><b>Entrar</b></a></div>
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="Maza Ink, início"><span class="mark">MI</span>Maza Ink</a>
+    <nav aria-label="Principal"><a href="#obras">Obras</a><a href="#sobre">Sobre</a></nav>
   </div>
-  <div class="main">
-   <a class="logo" href="#"><i>🛍</i>SHOO-PE</a>
-   <div class="sbox">
-    <form class="search" onsubmit="return false"><input type="search" placeholder="Busque na SHOO-PE" aria-label="Buscar"><button aria-label="Buscar">🔍</button></form>
-    <div class="trend"><a href="#">Ofertas do dia</a><a href="#">Frete grátis</a><a href="#">Cupons</a><a href="#">Mais vendidos</a><a href="#">Lançamentos</a><a href="#">Moda</a></div>
-   </div>
-   <a class="cart" href="#" aria-label="Carrinho">🛒<b>0</b></a>
-  </div>
- </div>
 </header>
 
-<main class="wrap">
- <section class="hero">
-  <div class="car" id="car">
-   <div class="slides" id="sl">
-    <div class="slide s1"><h2>Ofertas imperdíveis</h2><p>Frete grátis e cupons todos os dias</p></div>
-    <div class="slide s2"><h2>Cupom de boas-vindas</h2><p>Cadastre-se e ganhe desconto na primeira compra</p></div>
-    <div class="slide s3"><h2>SHOO-PE Live</h2><p>Assista, compre e economize ao vivo</p></div>
-   </div>
-   <button class="arr l" id="pv" aria-label="Anterior">‹</button><button class="arr r" id="nx" aria-label="Próximo">›</button>
-   <div class="dots" id="dt"></div>
+<main id="topo">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Obras de Maza Ink</h1>
+        <p>Uma coleção feita à mão, traço a traço, com tinta e paciência. Veja as obras e conheça o trabalho.</p>
+        <a class="btn pri" href="#obras">Ver obras</a>
+        <a class="btn" href="#sobre">Sobre</a>
+      </div>
+      <div class="plate" aria-hidden="true"><small>ATELIÊ</small><b>Maza Ink</b></div>
+    </div>
+    <div class="wrap"><div class="road"></div></div>
   </div>
-  <div class="side"><div>Cupons de frete grátis</div><div>Pague com PIX e economize</div></div>
- </section>
 
- <section class="short">
-  <a href="#"><span class="ic">⚡</span>Ofertas Relâmpago</a>
-  <a href="#"><span class="ic">🚚</span>Frete Grátis</a>
-  <a href="#"><span class="ic">🎟</span>Cupons</a>
-  <a href="#"><span class="ic">🔴</span>SHOO-PE Live</a>
-  <a href="#"><span class="ic">🪙</span>Moedas SHOO-PE</a>
-  <a href="#"><span class="ic">💳</span>Pague com PIX</a>
- </section>
+  <section id="obras" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><h2>Obras</h2><p>Uma seleção das peças de Maza Ink.</p></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
 
- <section class="box">
-  <div class="bh"><h3>Categorias</h3></div>
-  <div class="cats" id="cats"></div>
- </section>
-
- <section class="box">
-  <div class="bh"><h3 class="fl">⚡ Ofertas Relâmpago <span class="tm" id="tm"><span>00</span><span>00</span><span>00</span></span></h3><a href="#">Ver tudo ›</a></div>
-  <div class="rail" id="rail"></div>
- </section>
-
- <section class="box">
-  <div class="bh"><h3>Busca em alta</h3><a href="#">Ver mais ›</a></div>
-  <div class="rail" id="hot"></div>
- </section>
-
- <div class="tabs" style="margin-top:14px" id="tabs">
-  <button class="on">Para você</button><button>Mais vendidos</button><button>Lançamentos</button>
- </div>
- <div class="grid" id="grid"></div>
- <p class="empty">Nenhum produto por aqui ainda.</p>
- <button class="more">Ver mais</button>
+  <section class="about" id="sobre">
+    <div class="wrap">
+      <div class="head" style="margin-bottom:16px"><h2>Sobre Maza Ink</h2></div>
+      <p>Maza Ink reúne as obras em um só lugar, com cuidado em cada detalhe. Cada peça é feita à mão.</p>
+    </div>
+  </section>
 </main>
 
 <footer>
- <div class="wrap">
-  <div class="fc">
-   <div><h4>Atendimento ao cliente</h4><ul><li>Central de Ajuda</li><li>Como comprar</li><li>Como vender</li><li>Pagamentos</li><li>Envios</li><li>Devolução e reembolso</li><li>Fale conosco</li></ul></div>
-   <div><h4>Sobre a SHOO-PE</h4><ul><li>Sobre nós</li><li>Carreiras</li><li>Políticas</li><li>Privacidade</li><li>Canal do Vendedor</li><li>Programa de afiliados</li></ul></div>
-   <div><h4>Pagamento</h4><div class="pay"><span>PIX</span><span>Visa</span><span>Master</span><span>Boleto</span><span>Elo</span></div></div>
-   <div><h4>Logística</h4><div class="pay"><span>Correios</span><span>Jadlog</span><span>SHOO-PE Envios</span></div></div>
-   <div><h4>Siga-nos</h4><ul><li>Instagram</li><li>Facebook</li><li>TikTok</li><li>YouTube</li></ul><h4 style="margin-top:18px">Baixe o app</h4><div class="pay"><span>App Store</span><span>Google Play</span></div></div>
-  </div>
- </div>
- <div class="copy">© 2026 SHOO-PE. Todos os direitos reservados. Projeto de estudo inspirado no layout de marketplaces.</div>
+  <div class="wrap"><p>© 2026 Maza Ink · Todas as obras reservadas</p></div>
 </footer>
-<a class="chat" href="#">💬 Chat</a>
 
 <script>
-var C=[["👗","Moda Feminina"],["👔","Moda Masculina"],["📱","Celulares e Acessórios"],["🎧","Eletrônicos"],["🏠","Casa e Decoração"],["💄","Beleza"],["👶","Mães e Bebês"],["⚽","Esportes e Lazer"],["🚗","Automotivo"],["🧸","Brinquedos"],["🛒","Supermercado"],["💻","Computadores"],["📷","Câmeras"],["👜","Bolsas"],["👟","Calçados"],["⌚","Relógios"],["🐶","Pet Shop"],["🎮","Games"],["📚","Livros"],["🔧","Ferramentas"]];
-document.getElementById("cats").innerHTML=C.map(function(c){return '<a class="cat" href="#"><span class="ic">'+c[0]+'</span>'+c[1]+'</a>'}).join("");
-function sk(n){var s="";for(var i=0;i<n;i++)s+='<div class="ph"><div class="im"></div><div class="ln"></div><div class="ln s"></div></div>';return s}
-document.getElementById("rail").innerHTML=sk(6);
-document.getElementById("hot").innerHTML=sk(6);
-document.getElementById("grid").innerHTML=sk(12);
-var i=0,n=3,sl=document.getElementById("sl"),dt=document.getElementById("dt"),t;
-for(var k=0;k<n;k++){var b=document.createElement("button");b.setAttribute("aria-label","Banner "+(k+1));(function(k){b.onclick=function(){go(k)}})(k);dt.appendChild(b)}
-function go(x){i=(x+n)%n;sl.style.transform="translateX(-"+i*100+"%)";[].forEach.call(dt.children,function(d,j){d.className=j===i?"on":""});clearInterval(t);t=setInterval(function(){go(i+1)},4500)}
-document.getElementById("pv").onclick=function(){go(i-1)};document.getElementById("nx").onclick=function(){go(i+1)};go(0);
-var end=Date.now()+3*3600*1000+27*60000;
-function tick(){var s=Math.max(0,Math.floor((end-Date.now())/1000)),p=function(v){return String(v).padStart(2,"0")},e=document.getElementById("tm").children;e[0].textContent=p(Math.floor(s/3600));e[1].textContent=p(Math.floor(s%3600/60));e[2].textContent=p(s%60)}
-tick();setInterval(tick,1000);
-[].forEach.call(document.querySelectorAll("#tabs button"),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll("#tabs button"),function(x){x.className=""});b.className="on"}});
+(function(){
+  var W=[["I","Obra I","Tinta sobre papel"],["II","Obra II","Nanquim e ouro"],["III","Obra III","Traço contínuo"],["IV","Obra IV","Pincel seco"],["V","Obra V","Sombra e luz"],["VI","Obra VI","Edição única"]];
+  document.getElementById("grid").innerHTML=W.map(function(w){
+    return '<article class="card"><div class="cover">'+w[0]+'</div><div class="b"><h3>'+w[1]+'</h3><span>'+w[2]+'</span></div></article>';
+  }).join("");
+  var intro=document.getElementById("intro");
+  document.getElementById("enter").addEventListener("click",function(){
+    intro.classList.add("open");
+    document.body.classList.remove("locked");
+    window.scrollTo(0,0);
+    setTimeout(function(){intro.style.display="none"},1300);
+  });
+})();
 </script>
 </body>
 </html>
