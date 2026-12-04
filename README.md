@@ -128,7 +128,7 @@ details p{color:var(--muted);margin-top:6px}
       <label for="nm">Nome completo</label><input id="nm" autocomplete="name" maxlength="60">
       <label for="dob">Data de nascimento</label><input id="dob" type="date" min="1900-01-01" autocomplete="bday">
     </div>
-    <label for="em">Gmail</label><input id="em" inputmode="email" autocomplete="email" placeholder="seunome@gmail.com">
+    <label for="em">E-mail (Gmail ou iCloud)</label><input id="em" inputmode="email" autocomplete="email" placeholder="Gmail ou iCloud">
     <div class="badge" id="eb" aria-live="polite"></div>
     <button class="btn fill" type="submit" id="go">Entrar</button>
     <div id="msg" role="status"></div>
@@ -146,10 +146,10 @@ details p{color:var(--muted);margin-top:6px}
     <div class="hint" id="phHint">Adicione pelo menos 2 fotos (0 de 2).</div>
     <label for="ti">Nome do produto</label>
     <input id="ti" maxlength="80" placeholder="Ex.: Teclado digital 61 teclas">
-    <label for="sg">Gmail do vendedor</label>
-    <input id="sg" inputmode="email" placeholder="seunome@gmail.com">
+    <label for="sg">E-mail do vendedor (Gmail ou iCloud)</label>
+    <input id="sg" inputmode="email" placeholder="Gmail ou iCloud">
     <div class="badge" id="gb" aria-live="polite"></div>
-    <div class="hint">O Gmail aparece no anúncio. A checagem confere só o formato, não se a conta existe.</div>
+    <div class="hint">O e-mail aparece no anúncio. A checagem confere só o formato, não se a conta existe.</div>
     <label for="pr">Preço (R$)</label>
     <input id="pr" type="number" min="0.01" step="0.01" inputmode="decimal">
     <button class="btn fill" id="pub" type="submit" disabled>Publicar produto</button>
@@ -186,10 +186,10 @@ details p{color:var(--muted);margin-top:6px}
 <div id="sup" role="dialog" aria-modal="true" aria-label="Suporte">
   <form class="card sans" id="supForm" novalidate>
     <h2 style="font-family:'Cormorant Garamond',Georgia,serif">Suporte</h2>
-    <details><summary>Como vendo um produto?</summary><p>Entre ou crie uma conta, toque em Vender produto e envie 2 fotos, o nome, o preço e o seu Gmail.</p></details>
-    <details><summary>Como entro?</summary><p>Em Entrar, informe só o seu Gmail. Na primeira vez, toque em Criar conta.</p></details>
+    <details><summary>Como vendo um produto?</summary><p>Entre ou crie uma conta, toque em Vender produto e envie 2 fotos, o nome, o preço e o seu e-mail (Gmail ou iCloud).</p></details>
+    <details><summary>Como entro?</summary><p>Em Entrar, informe só o seu e-mail (Gmail ou iCloud). Na primeira vez, toque em Criar conta.</p></details>
     <details><summary>Qual é a idade mínima?</summary><p id="faqAge"></p></details>
-    <label for="sgm">Seu Gmail</label><input id="sgm" inputmode="email">
+    <label for="sgm">Seu e-mail (Gmail ou iCloud)</label><input id="sgm" inputmode="email">
     <label for="sas">Assunto</label><input id="sas" maxlength="80">
     <label for="smm">Mensagem</label><textarea id="smm" maxlength="800"></textarea>
     <button class="btn fill" type="submit">Enviar mensagem</button>
@@ -211,16 +211,16 @@ function save(){try{localStorage.setItem('ex_items2',JSON.stringify(items));loca
 function stamp(ok){$('saved').textContent=ok?'Salvo às '+new Date().toLocaleTimeString('pt-BR'):'Não foi possível salvar'}
 setInterval(function(){stamp(save())},10000);
 
-function gm(v){v=v.trim().toLowerCase();var m=v.match(/^([^@]+)@(gmail|googlemail)\.com$/);
-  if(!m)return v.indexOf('@')<0?'Digite o Gmail completo, com @gmail.com.':'O endereço precisa terminar em @gmail.com.';
-  var l=m[1];
-  if(l.indexOf('+')>-1)return 'Use o Gmail principal, sem o sinal +.';
-  if(!/^[a-z0-9.]+$/.test(l))return 'Só letras, números e pontos antes do @.';
-  if(l.length<6||l.length>30)return 'Antes do @ precisa ter de 6 a 30 caracteres.';
+function gm(v){v=v.trim().toLowerCase();var m=v.match(/^([^@]+)@(gmail\.com|googlemail\.com|icloud\.com|me\.com|mac\.com)$/);
+  if(!m)return v.indexOf('@')<0?'Digite o e-mail completo, com @gmail.com ou @icloud.com.':'O e-mail precisa terminar em @gmail.com ou @icloud.com.';
+  var l=m[1],ic=/^(icloud|me|mac)\./.test(m[2]);
+  if(l.indexOf('+')>-1)return 'Use o endereço principal, sem o sinal +.';
+  if(!(ic?/^[a-z0-9._-]+$/:/^[a-z0-9.]+$/).test(l))return ic?'Só letras, números, ponto, _ e - antes do @.':'Só letras, números e pontos antes do @.';
+  if(ic?(l.length<3||l.length>64):(l.length<6||l.length>30))return ic?'Antes do @ precisa ter de 3 a 64 caracteres.':'Antes do @ precisa ter de 6 a 30 caracteres.';
   if(l[0]==='.'||l[l.length-1]==='.'||l.indexOf('..')>-1)return 'Sem ponto no começo, no fim ou dois seguidos.';
   return ''}
 function bind(inp,bd,cb){function f(){var v=inp.value.trim(),e=gm(v);bd.className='badge '+(!v?'':e?'bad':'ok');
-  bd.textContent=!v?'':e?'✕ '+e:'✓ Formato de Gmail válido';if(cb)cb()}inp.addEventListener('input',f);return f}
+  bd.textContent=!v?'':e?'✕ '+e:'✓ Formato de e-mail válido';if(cb)cb()}inp.addEventListener('input',f);return f}
 function age(d){var p=d.split('-');if(p.length<3)return NaN;var n=new Date(),a=n.getFullYear()-p[0],m=n.getMonth()+1-p[1];
   if(m<0||(m===0&&n.getDate()<+p[2]))a--;return a}
 
@@ -260,7 +260,7 @@ $('loginForm').addEventListener('submit',function(e){
   var a=age($('dob').value);
   if(isNaN(a)||a<0||a>120){msg.textContent='Informe uma data de nascimento válida.';return}
   if(a<MIN_AGE){msg.textContent='A idade mínima para usar o EX é '+MIN_AGE+' anos.';return}
-  if(ac){msg.textContent='Esse Gmail já tem conta. Toque em “Já tenho conta”.';return}
+  if(ac){msg.textContent='Esse e-mail já tem conta. Toque em “Já tenho conta”.';return}
   accts[g]={n:$('nm').value.trim()};login(g,accts[g].n)});
 
 function drawPrev(){
